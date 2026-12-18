@@ -1,0 +1,970 @@
+:root {
+    --black: #000;
+    --white: #f7f7f7;
+    --lime: #e4ff00;
+
+    --display: 'Lilita One', 'Arial Black', Arial, sans-serif;
+    --script: 'Caveat', 'Brush Script MT', cursive;
+}
+
+
+/* GENERAL SETTINGS */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    overflow: hidden;
+    font-family: var(--display);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* FULL SCREEN ARTBOARDS */
+
+.screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    overflow: hidden;
+    background: #000;
+}
+
+.screen:target {
+    display: block;
+}
+
+.screen.home-screen {
+    display: block;
+}
+
+body:has(.screen:target) .home-screen:not(:target) {
+    display: none;
+}
+
+
+/* HEADER */
+
+.main-header {
+    position: absolute;
+
+    top: 6.5%;
+    left: 3.2%;
+    right: 4.5%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 5;
+}
+
+
+/* AZ LOGO */
+
+.az-logo {
+    display: inline-block;
+
+    color: var(--lime);
+
+    font-family: var(--script);
+    font-size: clamp(42px, 4.2vw, 67px);
+    font-weight: 500;
+
+    line-height: .72;
+    letter-spacing: -7px;
+
+    padding-right: 9px;
+
+    transform: rotate(-7deg);
+}
+
+
+/* NAVIGATION */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+
+    gap: clamp(25px, 3vw, 54px);
+}
+
+.main-nav a {
+    color: var(--white);
+
+    font-family: var(--display);
+    font-size: clamp(15px, 1.65vw, 25px);
+
+    line-height: 1;
+
+    transition: color .18s ease;
+}
+
+.main-nav a:hover {
+    color: var(--lime);
+}
+
+
+/* HOME / INTRO */
+
+.intro-layout {
+    position: absolute;
+
+    top: 29%;
+    left: 7.2%;
+    right: 8%;
+
+    display: grid;
+
+    grid-template-columns: 36% 1fr;
+
+    align-items: start;
+
+    column-gap: 10.5%;
+}
+
+.intro-photo {
+    margin: 0;
+    width: 100%;
+}
+
+.intro-photo img {
+    width: 100%;
+
+    aspect-ratio: 1.49 / 1;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.intro-name {
+    padding-top: 2.1%;
+}
+
+.intro-name h1 {
+    font-family: var(--display);
+
+    font-size: clamp(31px, 3.25vw, 51px);
+
+    line-height: .98;
+
+    margin: 0 0 10px;
+
+    letter-spacing: .005em;
+
+    white-space: nowrap;
+}
+
+.intro-name p {
+    font-family: var(--display);
+
+    font-size: clamp(22px, 2.25vw, 35px);
+
+    line-height: 1.35;
+
+    margin: 0;
+}
+
+
+/* WORK SPREAD */
+
+.work-spread {
+    position: absolute;
+
+    left: 50%;
+    top: 52%;
+
+    width: min(78vw, 1120px);
+    height: min(59vh, 610px);
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spread-piece {
+    display: block;
+
+    flex: 0 0 auto;
+
+    overflow: hidden;
+
+    transition:
+        transform .3s ease,
+        filter .3s ease;
+}
+
+.spread-piece img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.spread-piece:hover {
+    z-index: 4;
+    filter: brightness(1.1);
+}
+
+
+/* CHARCOAL IMAGE */
+
+.spread-charcoal {
+    width: 34%;
+    height: 72%;
+
+    transform: rotate(8deg);
+
+    z-index: 1;
+
+    margin-right: -1.8%;
+}
+
+.spread-charcoal:hover {
+    transform: rotate(4deg) scale(1.035);
+}
+
+
+/* FINE LINE IMAGE */
+
+.spread-fine {
+    width: 30%;
+    height: 72%;
+
+    transform: rotate(-1deg);
+
+    z-index: 2;
+
+    margin-right: -1.5%;
+}
+
+.spread-fine img {
+    object-position: center;
+}
+
+.spread-fine:hover {
+    transform: rotate(0) scale(1.035);
+}
+
+
+/* POSTER IMAGE */
+
+.spread-poster {
+    width: 27%;
+    height: 75%;
+
+    transform: rotate(-9deg);
+
+    z-index: 3;
+}
+
+.spread-poster img {
+    object-fit: cover;
+}
+
+.spread-poster:hover {
+    transform: rotate(-5deg) scale(1.035);
+}
+
+
+/* GALLERY HEADERS */
+
+.gallery-header,
+.detail-header {
+    position: absolute;
+
+    top: 6.5%;
+    left: 3.2%;
+    right: 3.2%;
+
+    height: 7%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 2fr 1fr;
+
+    align-items: center;
+
+    z-index: 5;
+}
+
+.gallery-header .az-logo,
+.detail-header .az-logo {
+    justify-self: start;
+}
+
+.gallery-header h1,
+.detail-header h1 {
+    justify-self: center;
+
+    text-align: center;
+
+    font-family: var(--display);
+
+    font-size: clamp(23px, 2.45vw, 38px);
+
+    line-height: 1;
+
+    margin: 0;
+
+    white-space: nowrap;
+}
+
+
+/* CLOSE BUTTON */
+
+.close-x {
+    justify-self: end;
+
+    color: var(--lime);
+
+    font-family: var(--display);
+
+    font-size: clamp(35px, 4vw, 62px);
+
+    line-height: .8;
+
+    font-weight: 900;
+
+    transition:
+        transform .2s ease,
+        color .2s ease;
+}
+
+.close-x:hover {
+    transform: rotate(90deg);
+    color: var(--white);
+}
+
+
+/* GALLERY */
+
+.gallery-row {
+    position: absolute;
+
+    left: 50%;
+    top: 52%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(88vw, 1230px);
+
+    display: grid;
+
+    align-items: center;
+    justify-items: center;
+}
+
+.three-up {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 1.3%;
+}
+
+.gallery-piece {
+    display: flex;
+
+    width: 100%;
+    height: min(53vh, 510px);
+
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    transition:
+        transform .28s ease,
+        opacity .28s ease;
+}
+
+.gallery-piece img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    object-position: center;
+}
+
+.gallery-piece:hover {
+    transform: scale(1.035);
+}
+
+
+/* FINE LINE GALLERY */
+
+.fine-row .gallery-piece {
+    height: min(50vh, 465px);
+}
+
+.fine-row .gallery-piece:nth-child(2) img {
+    object-fit: contain;
+}
+
+
+/* POSTER GALLERY */
+
+.poster-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 2%;
+
+    width: min(58vw, 800px);
+
+    top: 53%;
+}
+
+.poster-piece {
+    height: min(64vh, 610px);
+}
+
+.poster-piece img {
+    object-fit: contain;
+}
+
+
+/* INDIVIDUAL ARTWORK PAGES */
+
+.detail-layout {
+    position: absolute;
+
+    left: 50%;
+    top: 56%;
+
+    transform: translate(-50%, -50%);
+
+    width: min(70vw, 1030px);
+    height: min(70vh, 690px);
+
+    display: grid;
+
+    grid-template-columns: 67% 1fr;
+
+    gap: 3%;
+
+    align-items: center;
+}
+
+.detail-artwork {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    min-height: 0;
+}
+
+.detail-artwork.wide-artwork {
+    object-fit: contain;
+}
+
+
+/* HANDWRITTEN TEXT */
+
+.handwritten-caption {
+    margin: 0;
+
+    color: var(--lime);
+
+    font-family: var(--script);
+
+    font-size: clamp(22px, 2.25vw, 34px);
+
+    line-height: 1.15;
+
+    font-weight: 400;
+
+    max-width: 320px;
+}
+
+
+/* POSTER DETAIL */
+
+.poster-detail-layout {
+    position: absolute;
+
+    top: 53%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    height: min(65vh, 620px);
+
+    display: flex;
+
+    justify-content: center;
+}
+
+.poster-detail-layout img {
+    height: 100%;
+    width: auto;
+
+    object-fit: contain;
+}
+
+
+/* SECOND POSTER DETAIL */
+
+.poster-copy-layout {
+    width: min(72vw, 1060px);
+
+    grid-template-columns: 43% 1fr;
+
+    gap: 4%;
+}
+
+.poster-artwork {
+    object-fit: contain;
+}
+
+.poster-caption {
+    font-size: clamp(17px, 1.8vw, 27px);
+
+    line-height: 1.13;
+
+    max-width: 500px;
+}
+
+
+/* ABOUT PAGE */
+
+.about-layout {
+    position: absolute;
+
+    left: 4.3%;
+    right: 6.5%;
+
+    top: 25%;
+    bottom: 12%;
+
+    display: grid;
+
+    grid-template-columns: 48% 1fr;
+
+    column-gap: 5%;
+
+    align-items: start;
+}
+
+.about-photo {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+
+    transform: rotate(-5deg);
+
+    transform-origin: center;
+}
+
+.about-photo img {
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1.47 / 1;
+
+    object-fit: cover;
+}
+
+.photo-close {
+    position: absolute;
+
+    right: -1.5%;
+    top: 1%;
+
+    color: var(--lime);
+
+    font-family: var(--display);
+
+    font-size: clamp(35px, 4vw, 62px);
+
+    line-height: .8;
+}
+
+.about-copy {
+    padding-top: 0;
+}
+
+.about-copy p {
+    margin: 0;
+
+    color: var(--white);
+
+    font-family: var(--display);
+
+    font-size: clamp(14px, 1.27vw, 19px);
+
+    line-height: 1.68;
+
+    letter-spacing: .01em;
+
+    text-transform: uppercase;
+}
+
+.about-work-word {
+    position: absolute;
+
+    left: 39%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    color: var(--lime);
+
+    font-family: var(--script);
+
+    font-size: clamp(42px, 4.2vw, 64px);
+
+    line-height: 1;
+}
+
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 850px) {
+
+    .main-header {
+        top: 5%;
+        left: 4%;
+        right: 4%;
+    }
+
+    .main-nav {
+        gap: 22px;
+    }
+
+    .intro-layout {
+        top: 31%;
+        left: 6%;
+        right: 6%;
+
+        column-gap: 7%;
+
+        grid-template-columns: 42% 1fr;
+    }
+
+    .intro-name h1 {
+        font-size: clamp(25px, 4.2vw, 38px);
+    }
+
+    .intro-name p {
+        font-size: clamp(18px, 3vw, 27px);
+    }
+
+    .work-spread {
+        width: 91vw;
+    }
+
+    .gallery-row {
+        width: 94vw;
+    }
+
+    .gallery-piece {
+        height: 43vh;
+    }
+
+    .fine-row .gallery-piece {
+        height: 40vh;
+    }
+
+    .detail-layout {
+        width: 82vw;
+
+        grid-template-columns: 64% 1fr;
+    }
+
+    .handwritten-caption {
+        font-size: clamp(19px, 2.8vw, 26px);
+    }
+
+    .about-layout {
+        left: 5%;
+        right: 5%;
+
+        grid-template-columns: 46% 1fr;
+
+        column-gap: 5%;
+    }
+
+    .about-copy p {
+        font-size: clamp(12px, 1.7vw, 15px);
+
+        line-height: 1.6;
+    }
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .screen {
+        overflow-y: auto;
+    }
+
+    .main-header {
+        top: 28px;
+
+        left: 22px;
+        right: 22px;
+    }
+
+    .az-logo {
+        font-size: 43px;
+        letter-spacing: -5px;
+    }
+
+    .main-nav {
+        gap: 15px;
+    }
+
+    .main-nav a {
+        font-size: 12px;
+    }
+
+    .intro-layout {
+        top: 23%;
+
+        left: 8%;
+        right: 8%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 28px;
+    }
+
+    .intro-photo {
+        width: min(82%, 390px);
+    }
+
+    .intro-name {
+        padding: 0;
+    }
+
+    .intro-name h1 {
+        font-size: clamp(37px, 10vw, 52px);
+    }
+
+    .intro-name p {
+        font-size: clamp(25px, 7vw, 34px);
+    }
+
+
+    /* WORK SPREAD */
+
+    .work-spread {
+        top: 45%;
+
+        width: 96vw;
+        height: 43vh;
+    }
+
+    .spread-charcoal {
+        width: 35%;
+        height: 55%;
+    }
+
+    .spread-fine {
+        width: 32%;
+        height: 55%;
+    }
+
+    .spread-poster {
+        width: 29%;
+        height: 59%;
+    }
+
+
+    /* HEADERS */
+
+    .gallery-header,
+    .detail-header {
+        top: 28px;
+
+        left: 20px;
+        right: 20px;
+
+        grid-template-columns: 1fr 2fr 1fr;
+    }
+
+    .gallery-header h1,
+    .detail-header h1 {
+        font-size: clamp(16px, 4.5vw, 23px);
+    }
+
+    .close-x {
+        font-size: 38px;
+    }
+
+
+    /* GALLERIES */
+
+    .gallery-row {
+        top: 49%;
+
+        width: 94vw;
+    }
+
+    .three-up {
+        gap: 5px;
+    }
+
+    .gallery-piece {
+        height: 33vh;
+    }
+
+    .fine-row .gallery-piece {
+        height: 31vh;
+    }
+
+    .poster-row {
+        width: 88vw;
+
+        top: 50%;
+
+        gap: 8px;
+    }
+
+    .poster-piece {
+        height: 53vh;
+    }
+
+
+    /* ARTWORK DETAILS */
+
+    .detail-layout {
+        top: 49%;
+
+        width: 90vw;
+        height: 70vh;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 15px;
+
+        justify-content: center;
+    }
+
+    .detail-artwork {
+        width: 100%;
+        height: 48vh;
+    }
+
+    .handwritten-caption {
+        font-size: 22px;
+
+        text-align: center;
+    }
+
+    .poster-detail-layout {
+        top: 52%;
+
+        height: 62vh;
+    }
+
+    .poster-copy-layout {
+        top: 50%;
+    }
+
+    .poster-copy-layout .detail-artwork {
+        height: 42vh;
+    }
+
+    .poster-caption {
+        font-size: 18px;
+    }
+
+
+    /* ABOUT */
+
+    .about-layout {
+        top: 19%;
+
+        left: 8%;
+        right: 8%;
+
+        bottom: auto;
+
+        display: flex;
+
+        flex-direction: column;
+
+        gap: 35px;
+    }
+
+    .about-photo {
+        width: 90%;
+
+        align-self: center;
+    }
+
+    .about-copy p {
+        font-size: 13px;
+
+        line-height: 1.55;
+    }
+
+    .about-work-word {
+        position: static;
+
+        transform: none;
+
+        align-self: center;
+
+        margin: 0 0 30px;
+    }
+
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        transition-duration: .01ms !important;
+    }
+
+}
